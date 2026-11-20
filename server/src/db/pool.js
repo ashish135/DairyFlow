@@ -1,0 +1,12 @@
+const mysql = require('mysql2/promise');
+const { db } = require('../config/env');
+
+const pool = mysql.createPool({
+  ...db,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  decimalNumbers: true
+});
+
+module.exports = pool;

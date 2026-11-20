@@ -1,0 +1,22 @@
+const express = require('express');
+const cors = require('cors');
+const healthRoutes = require('./routes/health');
+const dashboardRoutes = require('./routes/dashboard');
+const productRoutes = require('./routes/products');
+const customerRoutes = require('./routes/customers');
+const orderRoutes = require('./routes/orders');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+app.get('/', (req, res) => res.json({ name: 'DairyFlow API', version: '1.0.0' }));
+app.use('/api/health', healthRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/orders', orderRoutes);
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
