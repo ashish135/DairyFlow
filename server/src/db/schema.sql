@@ -40,3 +40,17 @@ CREATE TABLE IF NOT EXISTS order_items (
   CONSTRAINT fk_items_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   CONSTRAINT fk_items_product FOREIGN KEY (product_id) REFERENCES products(id)
 );
+
+CREATE TABLE IF NOT EXISTS farmers (
+ id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL,
+ phone VARCHAR(30), village VARCHAR(120), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS milk_collections (
+ id INT AUTO_INCREMENT PRIMARY KEY, farmer_id INT NOT NULL,
+ collection_date DATE NOT NULL, shift ENUM('Morning','Evening') NOT NULL,
+ litres DECIMAL(10,2) NOT NULL, fat_percent DECIMAL(5,2) NOT NULL,
+ rate_per_litre DECIMAL(10,2) NOT NULL, total_amount DECIMAL(12,2) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (farmer_id) REFERENCES farmers(id),
+ CONSTRAINT chk_collection_litres CHECK (litres > 0)
+);

@@ -5,7 +5,9 @@ const links = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/products', label: 'Products', icon: Milk },
   { to: '/customers', label: 'Customers', icon: Users },
-  { to: '/orders', label: 'Orders', icon: ClipboardList }
+  { to: '/orders', label: 'Orders', icon: ClipboardList },
+  { to: '/collections', label: 'Milk collections', icon: ClipboardList },
+  { to: '/farmers', label: 'Farmers', icon: ClipboardList }
 ];
 
 export default function Sidebar() {
