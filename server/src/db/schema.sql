@@ -54,3 +54,10 @@ CREATE TABLE IF NOT EXISTS milk_collections (
  FOREIGN KEY (farmer_id) REFERENCES farmers(id),
  CONSTRAINT chk_collection_litres CHECK (litres > 0)
 );
+
+CREATE TABLE IF NOT EXISTS quality_checks (
+ id INT AUTO_INCREMENT PRIMARY KEY, collection_id INT NOT NULL UNIQUE,
+ snf_percent DECIMAL(5,2) NOT NULL, status ENUM('Accepted','Rejected') NOT NULL,
+ reason VARCHAR(255), checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (collection_id) REFERENCES milk_collections(id)
+);

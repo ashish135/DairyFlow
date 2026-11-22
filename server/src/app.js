@@ -7,6 +7,7 @@ const customerRoutes = require('./routes/customers');
 const orderRoutes = require('./routes/orders');
 const farmersRoutes = require('./routes/farmers');
 const collectionsRoutes = require('./routes/collections');
+const qualityRoutes = require('./routes/quality');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -20,6 +21,7 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/farmers', farmersRoutes);
 app.use('/api/collections', collectionsRoutes);
+app.use('/api/quality', qualityRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
