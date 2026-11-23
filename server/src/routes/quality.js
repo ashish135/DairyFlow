@@ -24,10 +24,12 @@ router.post("/", async (req, res, next) => {
       !["Accepted", "Rejected"].includes(status) ||
       (status === "Rejected" && !String(req.body.reason || "").trim())
     )
-      return res.status(400).json({
-        message:
-          "Provide collection ID, SNF (0–100), Accepted/Rejected status and a rejection reason when needed.",
-      });
+      return res
+        .status(400)
+        .json({
+          message:
+            "Provide collection ID, SNF (0–100), Accepted/Rejected status and a rejection reason when needed.",
+        });
     const [collection] = await pool.query(
       "SELECT id FROM milk_collections WHERE id=?",
       [id],

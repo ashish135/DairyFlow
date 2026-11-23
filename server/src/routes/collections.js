@@ -29,10 +29,12 @@ router.post("/", async (req, res, next) => {
       !Number.isFinite(rate) ||
       rate < 0
     )
-      return res.status(400).json({
-        message:
-          "Enter a farmer, date, shift, positive litres, fat 0–100 and a non-negative rate.",
-      });
+      return res
+        .status(400)
+        .json({
+          message:
+            "Enter a farmer, date, shift, positive litres, fat 0–100 and a non-negative rate.",
+        });
     const [farmer] = await pool.query("SELECT id FROM farmers WHERE id=?", [
       farmer_id,
     ]);
