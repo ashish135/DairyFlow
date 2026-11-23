@@ -61,3 +61,10 @@ CREATE TABLE IF NOT EXISTS quality_checks (
  reason VARCHAR(255), checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY (collection_id) REFERENCES milk_collections(id)
 );
+
+CREATE TABLE IF NOT EXISTS milk_batches (
+ id INT AUTO_INCREMENT PRIMARY KEY, batch_code VARCHAR(40) NOT NULL UNIQUE,
+ collection_id INT NOT NULL UNIQUE, available_litres DECIMAL(10,2) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(collection_id) REFERENCES milk_collections(id)
+);
