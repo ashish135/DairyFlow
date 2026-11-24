@@ -68,3 +68,10 @@ CREATE TABLE IF NOT EXISTS milk_batches (
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY(collection_id) REFERENCES milk_collections(id)
 );
+
+CREATE TABLE IF NOT EXISTS processing_runs (
+ id INT AUTO_INCREMENT PRIMARY KEY, batch_id INT NOT NULL,
+ input_litres DECIMAL(10,2) NOT NULL, output_litres DECIMAL(10,2) NOT NULL,
+ loss_litres DECIMAL(10,2) NOT NULL, processed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(batch_id) REFERENCES milk_batches(id)
+);

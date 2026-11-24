@@ -3,6 +3,7 @@ import Farmers from './pages/Farmers';
 import Collections from './pages/Collections';
 import Quality from './pages/Quality';
 import Batches from './pages/Batches';
+import Processing from './pages/Processing';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import Products from './pages/Products';
@@ -11,7 +12,7 @@ import Orders from './pages/Orders';
 
 function Shell() {
   const location = useLocation();
-  const titles = { '/': 'Overview', '/products': 'Products', '/customers': 'Customers', '/orders': 'Orders', '/batches': 'Milk batches', '/quality': 'Quality checks', '/collections': 'Milk collections', '/farmers': 'Farmers' };
+  const titles = { '/': 'Overview', '/products': 'Products', '/customers': 'Customers', '/orders': 'Orders', '/processing': 'Processing runs', '/batches': 'Milk batches', '/quality': 'Quality checks', '/collections': 'Milk collections', '/farmers': 'Farmers' };
   return <div className="app-shell">
     <Sidebar />
     <main className="main-area">
@@ -21,6 +22,7 @@ function Shell() {
         <Route path="/products" element={<Products />} />
         <Route path="/customers" element={<Customers />} />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/processing" element={<Processing />} />
         <Route path="/batches" element={<Batches />} />
         <Route path="/quality" element={<Quality />} />
         <Route path="/collections" element={<Collections />} />
