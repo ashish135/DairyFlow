@@ -75,3 +75,10 @@ CREATE TABLE IF NOT EXISTS processing_runs (
  loss_litres DECIMAL(10,2) NOT NULL, processed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY(batch_id) REFERENCES milk_batches(id)
 );
+
+CREATE TABLE IF NOT EXISTS deliveries (
+ id INT AUTO_INCREMENT PRIMARY KEY, order_id INT NOT NULL UNIQUE,
+ driver_name VARCHAR(120) NOT NULL, status ENUM('Pending','Dispatched','Delivered','Failed') NOT NULL DEFAULT 'Pending',
+ notes VARCHAR(255), updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(order_id) REFERENCES orders(id)
+);
