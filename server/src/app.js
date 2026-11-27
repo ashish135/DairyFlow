@@ -12,6 +12,7 @@ const batchesRoutes = require("./routes/batches");
 const processingRoutes = require("./routes/processing");
 const deliveriesRoutes = require("./routes/deliveries");
 const paymentsRoutes = require("./routes/payments");
+const reportsRoutes = require("./routes/reports");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -32,6 +33,7 @@ app.use("/api/batches", batchesRoutes);
 app.use("/api/processing", processingRoutes);
 app.use("/api/deliveries", deliveriesRoutes);
 app.use("/api/payments", paymentsRoutes);
+app.use("/api/reports", reportsRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
