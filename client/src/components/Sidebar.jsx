@@ -6,6 +6,7 @@ const links = [
   { to: '/products', label: 'Products', icon: Milk },
   { to: '/customers', label: 'Customers', icon: Users },
   { to: '/orders', label: 'Orders', icon: ClipboardList },
+  { to: '/payments', label: 'Farmer payments', icon: ClipboardList },
   { to: '/deliveries', label: 'Deliveries', icon: ClipboardList },
   { to: '/processing', label: 'Processing runs', icon: ClipboardList },
   { to: '/batches', label: 'Milk batches', icon: ClipboardList },
